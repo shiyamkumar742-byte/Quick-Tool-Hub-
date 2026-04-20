@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sachin Tools</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      text-align: center;
+    }
+
+    header {
+      background: #111;
+      color: #fff;
+      padding: 15px;
+      font-size: 22px;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      background: #fff;
+      width: 300px;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    textarea, input {
+      width: 90%;
+      padding: 8px;
+      margin-top: 10px;
+    }
+
+    button {
+      background: green;
+      color: white;
+      padding: 10px;
+      border: none;
+      margin-top: 10px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background: darkgreen;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>🚀 Sachin Tools</header>
+
+<div class="container">
+
+  <!-- Word Counter -->
+  <div class="card">
+    <h3>Word Counter</h3>
+    <textarea id="text" placeholder="Yaha text likh..."></textarea>
+    <button onclick="countWords()">Count</button>
+    <p id="result">Words: 0 | Characters: 0</p>
+  </div>
+
+  <!-- WhatsApp Tool -->
+  <div class="card">
+    <h3>WhatsApp Direct Message</h3>
+    <input type="text" id="number" placeholder="Enter number with country code">
+    <button onclick="openWhatsApp()">Open Chat</button>
+  </div>
+
+  <!-- Calculator -->
+  <div class="card">
+    <h3>Simple Calculator</h3>
+    <input type="number" id="num1" placeholder="First number">
+    <input type="number" id="num2" placeholder="Second number">
+
+    <button onclick="add()">Add</button>
+    <button onclick="subtract()">Subtract</button>
+    <button onclick="multiply()">Multiply</button>
+    <button onclick="divide()">Divide</button>
+
+    <p id="calcResult">Result: </p>
+  </div>
+
+</div>
+
+<script>
+function countWords() {
+  let text = document.getElementById("text").value.trim();
+
+  let words = text === "" ? 0 : text.split(/\s+/).length;
+  let chars = text.length;
+
+  document.getElementById("result").innerText =
+    "Words: " + words + " | Characters: " + chars;
+}
+
+function openWhatsApp() {
+  let number = document.getElementById("number").value;
+  if (number !== "") {
+    window.open("https://wa.me/" + number, "_blank");
+  }
+}
+
+function add() {
+  let a = Number(document.getElementById("num1").value);
+  let b = Number(document.getElementById("num2").value);
+  document.getElementById("calcResult").innerText = "Result: " + (a + b);
+}
+
+function subtract() {
+  let a = Number(document.getElementById("num1").value);
+  let b = Number(document.getElementById("num2").value);
+  document.getElementById("calcResult").innerText = "Result: " + (a - b);
+}
+
+function multiply() {
+  let a = Number(document.getElementById("num1").value);
+  let b = Number(document.getElementById("num2").value);
+  document.getElementById("calcResult").innerText = "Result: " + (a * b);
+}
+
+function divide() {
+  let a = Number(document.getElementById("num1").value);
+  let b = Number(document.getElementById("num2").value);
+  document.getElementById("calcResult").innerText = "Result: " + (a / b);
+}
+</script>
+
+</body>
+</html>
